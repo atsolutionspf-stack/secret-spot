@@ -55,7 +55,6 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
     --animate-marquee: marquee 32s linear infinite;
-    --animate-flicker: flicker 6s linear infinite;
     --animate-float: float 6s ease-in-out infinite;
     --animate-glow: glow 3s ease-in-out infinite;
 }
@@ -63,10 +62,6 @@
 @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
-}
-@keyframes flicker {
-    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(255,87,34,.9), 0 0 22px rgba(255,87,34,.55), 0 0 44px rgba(255,87,34,.35); }
-    20%, 24%, 55% { opacity: .55; text-shadow: none; }
 }
 @keyframes float {
     0%, 100% { transform: translateY(0) rotate(-2deg); }
@@ -144,5 +139,6 @@
 .neon-border { box-shadow: 0 0 0 1px rgba(255,87,34,.5), 0 0 24px -4px rgba(255,87,34,.45); }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-flicker, .animate-float { animation: none !important; }
+  .animate-marquee, .animate-float { animation: none !important; }
 }
+
