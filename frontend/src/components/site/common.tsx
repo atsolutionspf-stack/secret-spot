@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { useI18n } from "@/lib/i18n";
 import { useHours, weekdayOf } from "@/lib/hours";
@@ -6,18 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchPublicSchedule } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+export function Reveal({ children, className }: { children: ReactNode; className?: string; delay?: number }) {
+  // Keep below-the-fold content visible and actionable without waiting for an
+  // IntersectionObserver or a scroll-triggered animation to run.
+  return <div className={className}>{children}</div>;
 }
 
 export function SectionLabel({ children, testId }: { children: ReactNode; testId?: string }) {
@@ -91,3 +82,4 @@ export function HoursList({ testIdPrefix = "hours" }: { testIdPrefix?: string })
     </ul>
   );
 }
+

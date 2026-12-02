@@ -17,20 +17,38 @@ function DeferredOrderSheet() {
   const { isOpen } = useCart();
   if (!isOpen) return null;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<OrderSheetLoading />}>
       <OrderSheet />
     </Suspense>
   );
 }
 
+function OrderSheetLoading() {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Abriendo pedidos"
+      aria-busy="true"
+      className="fixed inset-0 z-[100] grid place-items-center bg-black/70 p-6 backdrop-blur-sm"
+    >
+      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#141923] px-5 py-4 text-sm font-semibold text-white shadow-2xl">
+        <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-amber-400/30 border-t-amber-400" />
+        Abriendo pedidos…
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   useEffect(() => {
-    // Warm the order sheet and its data after the first paint, so the CTA opens immediately.
+    // Warm the order panel shortly after the first paint so a fast first tap
+    // opens it without waiting for its JavaScript chunk to download.
     const timer = window.setTimeout(() => {
       void import("@/features/orders/components/OrderSheet");
       void queryClient.prefetchQuery({ queryKey: ["menu"], queryFn: fetchMenu, staleTime: 60_000 });
       void queryClient.prefetchQuery({ queryKey: orderKeys.config, queryFn: fetchOrderConfig, staleTime: 30_000 });
-    }, 900);
+    }, 120);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -51,3 +69,4 @@ export default function Home() {
     </div>
   );
 }
+

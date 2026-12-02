@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { ArrowRight, Flame, MapPin } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { IMAGES, formatPrice } from "@/lib/site";
@@ -10,46 +9,33 @@ export default function Hero() {
   return (
     <section id="top" data-testid="hero-section" className="grain relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(145deg,#141923_0%,#0B0E14_52%,#101923_100%)]">
-        <div className="absolute -left-40 top-20 size-[420px] rounded-full bg-neon/15 blur-[120px]" />
-        <div className="absolute -right-20 bottom-10 size-[360px] rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute -left-40 top-20 hidden size-[420px] rounded-full bg-neon/15 blur-[120px] sm:block" />
+        <div className="absolute -right-20 bottom-10 hidden size-[360px] rounded-full bg-cyan-500/10 blur-[120px] sm:block" />
       </div>
 
       <div className="relative mx-auto grid min-h-[92vh] max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-16 pt-28 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="lg:col-span-7">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.25em] text-amber-400">
               <MapPin className="size-3.5" /> {t.hero.kicker}
             </span>
             <OpenBadge testId="hero-open-badge" />
-          </motion.div>
+          </div>
 
-          <motion.h1
+          <h1
             data-testid="hero-title"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 font-heading text-[3.4rem] font-black uppercase leading-[0.88] tracking-tighter text-white sm:text-7xl lg:text-[6.5rem]"
           >
             {t.hero.title1}
             <br />
-            <span className="animate-flicker neon-text">{t.hero.title2}</span>
-          </motion.h1>
+            <span className="neon-text">{t.hero.title2}</span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-stone-300 sm:text-lg"
-          >
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-stone-300 sm:text-lg">
             {t.hero.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
-          >
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#reservar"
               data-testid="hero-book-button"
@@ -66,16 +52,11 @@ export default function Hero() {
               {t.hero.menu}
             </a>
             <OrderButton variant="hero" />
-          </motion.div>
+          </div>
           <p className="mt-6 font-mono text-xs uppercase tracking-widest text-stone-300">{t.hero.tonight}</p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative hidden lg:col-span-5 lg:block"
-        >
+        <div className="relative hidden lg:col-span-5 lg:block">
           <div className="animate-float relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] neon-border">
             <img src={IMAGES.heroBurger} alt="Big Secret burger" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-6">
@@ -95,12 +76,12 @@ export default function Hero() {
               <p className="font-mono text-xs text-amber-400">{formatPrice(13.5, lang)}</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="relative border-y border-white/10 bg-neon py-3">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
-          {[...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee].map((w, i) => (
+          {[...t.marquee, ...t.marquee].map((w, i) => (
             <span key={i} className="font-heading text-lg font-black uppercase tracking-tight text-white">
               {w} <span className="ml-10 text-black/40">✦</span>
             </span>
@@ -110,3 +91,4 @@ export default function Hero() {
     </section>
   );
 }
+
