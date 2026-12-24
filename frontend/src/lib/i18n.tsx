@@ -3,7 +3,7 @@ import type { BookingStatus, Category, Tag } from "./types";
 
 export type Lang = "es" | "en";
 
-const es = {
+export const es = {
   nav: { story: "Historia", services: "Servicios", menu: "Carta", book: "Reservar", contact: "Contacto", bookCta: "Reservar mesa" },
   status: { open: "Abierto ahora", closed: "Cerrado ahora" },
   christmas: {
@@ -58,7 +58,8 @@ const es = {
     burgersNote: "Todas nuestras burgers vienen acompañadas de patatas.",
     allergens: "Alérgenos",
     allergenLegend: "Leyenda de alérgenos",
-    allergenNames: ["Gluten", "Crustaceans", "Eggs", "Fish", "Peanuts", "Soy", "Dairy", "Tree nuts", "Celery", "Mustard", "Sesame", "Sulphites", "Lupin", "Molluscs"],
+    // Same order as the numbers returned by parseAllergens (Allergens.tsx).
+    allergenNames: ["Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuete", "Soja", "Lácteos", "Frutos secos", "Apio", "Mostaza", "Sésamo", "Sulfitos", "Altramuces", "Moluscos"],
     allergenHint: "Si tienes alguna alergia o intolerancia, avísanos al pedir.",
     perUnit: "ud.",
     empty: "La carta no está disponible ahora mismo. ¡Vuelve en un momento!",
@@ -281,7 +282,7 @@ const es = {
 
 export type Dict = typeof es;
 
-const en: Dict = {
+export const en: Dict = {
   nav: { story: "Story", services: "Services", menu: "Menu", book: "Book", contact: "Contact", bookCta: "Book a table" },
   status: { open: "Open now", closed: "Closed now" },
   christmas: {
@@ -336,7 +337,7 @@ const en: Dict = {
     burgersNote: "All our burgers come with fries.",
     allergens: "Allergens",
     allergenLegend: "Allergen key",
-    allergenNames: ["Gluten", "Crustaceans", "Eggs", "Fish", "Peanuts", "Soy", "Tree nuts", "Celery", "Mustard", "Dairy", "Sesame", "Sulphites", "Molluscs", "Lupin"],
+    allergenNames: ["Gluten", "Crustaceans", "Eggs", "Fish", "Peanuts", "Soy", "Dairy", "Tree nuts", "Celery", "Mustard", "Sesame", "Sulphites", "Lupin", "Molluscs"],
     allergenHint: "If you have any allergy or intolerance, please tell us when ordering.",
     perUnit: "each",
     empty: "The menu isn't available right now. Check back in a moment!",
