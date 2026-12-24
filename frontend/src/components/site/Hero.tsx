@@ -1,17 +1,22 @@
 import { ArrowRight, Flame, MapPin } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { IMAGES, formatPrice } from "@/lib/site";
+import { isClosedDate, useHours } from "@/lib/hours";
 import { OpenBadge } from "./common";
+import { SnowCap, StringLights } from "./Christmas";
 import OrderButton from "@/features/orders/components/OrderButton";
 
 export default function Hero() {
   const { t, lang } = useI18n();
+  const { today } = useHours();
   return (
     <section id="top" data-testid="hero-section" className="grain relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(145deg,#141923_0%,#0B0E14_52%,#101923_100%)]">
         <div className="absolute -left-40 top-20 hidden size-[420px] rounded-full bg-neon/15 blur-[120px] sm:block" />
         <div className="absolute -right-20 bottom-10 hidden size-[360px] rounded-full bg-cyan-500/10 blur-[120px] sm:block" />
       </div>
+
+      <StringLights />
 
       <div className="relative mx-auto grid min-h-[92vh] max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-16 pt-28 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="lg:col-span-7">
@@ -53,19 +58,22 @@ export default function Hero() {
             </a>
             <OrderButton variant="hero" />
           </div>
-          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-stone-300">{t.hero.tonight}</p>
+          {!isClosedDate(today) && <p className="mt-6 font-mono text-xs uppercase tracking-widest text-stone-300">{t.hero.tonight}</p>}
         </div>
 
         <div className="relative hidden lg:col-span-5 lg:block">
-          <div className="animate-float relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] neon-border">
-            <img src={IMAGES.heroBurger} alt="Big Secret burger" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-6">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">{t.hero.signature}</p>
-              <div className="mt-1 flex items-end justify-between">
-                <p className="font-heading text-3xl font-black uppercase text-white">Big Secret</p>
-                <p data-testid="hero-signature-price" className="font-mono text-2xl font-bold text-amber-400">
-                  {formatPrice(14.5, lang)}
-                </p>
+          <div className="animate-float relative mx-auto w-full max-w-md">
+            <SnowCap side="right" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] neon-border">
+              <img src={IMAGES.heroBurger} alt="Big Secret burger" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">{t.hero.signature}</p>
+                <div className="mt-1 flex items-end justify-between">
+                  <p className="font-heading text-3xl font-black uppercase text-white">Big Secret</p>
+                  <p data-testid="hero-signature-price" className="font-mono text-2xl font-bold text-amber-400">
+                    {formatPrice(14.5, lang)}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { ChristmasNotice, Snowfall } from "@/components/site/Christmas";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import { Services, Story } from "@/components/site/StoryServices";
@@ -8,8 +9,8 @@ import ContactSection from "@/components/site/ContactSection";
 import { Footer, MobileBar } from "@/components/site/Footer";
 import { useCart } from "@/features/orders/CartProvider";
 import { queryClient } from "@/lib/queryClient";
-import { fetchMenu, fetchOrderConfig } from "@/lib/data";
-import { orderKeys } from "@/features/orders/orderService";
+import { fetchMenu } from "@/lib/data";
+import { fetchOrderConfig, orderKeys } from "@/features/orders/orderService";
 
 const OrderSheet = lazy(() => import("@/features/orders/components/OrderSheet"));
 
@@ -66,6 +67,8 @@ export default function Home() {
       <Footer />
       <MobileBar />
       <DeferredOrderSheet />
+      <Snowfall />
+      <ChristmasNotice />
     </div>
   );
 }

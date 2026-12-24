@@ -6,6 +6,12 @@ export type Lang = "es" | "en";
 const es = {
   nav: { story: "Historia", services: "Servicios", menu: "Carta", book: "Reservar", contact: "Contacto", bookCta: "Reservar mesa" },
   status: { open: "Abierto ahora", closed: "Cerrado ahora" },
+  christmas: {
+    title: "Horario especial de Navidad",
+    alt: "Horario especial de Navidad. Cerrado: 24, 25 y 31 de diciembre y 1 de enero. Abierto con horario especial: 26 y 27 de diciembre y 2 y 3 de enero. Vuelta al horario habitual a partir del 7 de enero.",
+    enter: "Entrar en la web",
+    close: "Cerrar aviso",
+  },
   hero: {
     kicker: "Playa de Puçol · València",
     title1: "Street food",
@@ -278,6 +284,12 @@ export type Dict = typeof es;
 const en: Dict = {
   nav: { story: "Story", services: "Services", menu: "Menu", book: "Book", contact: "Contact", bookCta: "Book a table" },
   status: { open: "Open now", closed: "Closed now" },
+  christmas: {
+    title: "Christmas opening hours",
+    alt: "Christmas opening hours. Closed: 24, 25 and 31 December and 1 January. Open with special hours: 26 and 27 December and 2 and 3 January. Regular opening hours resume on 7 January.",
+    enter: "Enter the site",
+    close: "Close notice",
+  },
   hero: {
     kicker: "Puçol Beach · Valencia",
     title1: "Street food",

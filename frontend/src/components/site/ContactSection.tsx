@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { fieldCls } from "./BookingSection";
 import { HoursList, OpenBadge, Reveal, SectionLabel } from "./common";
+import { SnowCap } from "./Christmas";
 
 const EMPTY: MessageCreate = { name: "", email: "", phone: "", subject: "", message: "" };
 
@@ -91,7 +92,8 @@ export default function ContactSection() {
               </div>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/[0.07] bg-[#1C2331] p-5">
+          <div className="relative rounded-2xl border border-white/[0.07] bg-[#1C2331] p-5">
+            <SnowCap side="right" />
             <div className="mb-2 flex items-center justify-between gap-3">
               <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-400/90">
                 <Clock className="size-4" /> {t.contact.hours}
@@ -102,7 +104,8 @@ export default function ContactSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="lg:col-span-7">
+        <Reveal delay={0.1} className="relative lg:col-span-7">
+          <SnowCap />
           <form data-testid="contact-form" onSubmit={submit} className="grid grid-cols-1 gap-5 rounded-[1.75rem] border border-white/10 bg-[#141923] p-5 sm:grid-cols-2 sm:p-8">
             <div className="space-y-2">
               <Label htmlFor="c-name" className="text-stone-300">{t.contact.name} *</Label>

@@ -2,6 +2,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiPost } from "@/lib/api";
 import { errorCode, fetchOrderConfig as fetchConfig } from "@/lib/data";
+import { isClosedDate, madridNow, serviceDate } from "@/lib/hours";
 import { fromCents, type CartRow } from "./cart";
 import type {
   Order,
@@ -29,8 +30,14 @@ interface CreatedOrderResponse {
   currency: string;
 }
 
-export function fetchOrderConfig(): Promise<OrderConfig> {
-  return fetchConfig();
+export async function fetchOrderConfig(): Promise<OrderConfig> {
+  const config = await fetchConfig();
+  // Pickup is always for today, so a holiday closure blocks ordering all day, including
+  // the after-midnight tail its evening service would have had.
+  const now = madridNow();
+  return isClosedDate(now.today) || isClosedDate(serviceDate(now))
+    ? { ...config, accepting: false, reason: "closed", pickup_slots: [] }
+    : config;
 }
 
 export async function submitOrder(

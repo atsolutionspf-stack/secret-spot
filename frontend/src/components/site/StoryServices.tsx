@@ -2,6 +2,7 @@ import { Accessibility, Baby, Beer, CreditCard, Gem, PartyPopper, PawPrint, Shop
 import { useI18n } from "@/lib/i18n";
 import { IMAGES } from "@/lib/site";
 import { Reveal, SectionLabel } from "./common";
+import { SnowCap } from "./Christmas";
 
 export function Story() {
   const { t } = useI18n();
@@ -14,6 +15,7 @@ export function Story() {
     <section id="historia" data-testid="story-section" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
         <Reveal className="relative lg:col-span-5">
+          <SnowCap />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10">
             <img src={IMAGES.story} alt="Secret Spot kitchen" loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
@@ -92,7 +94,8 @@ export function Services() {
           })}
         </div>
 
-        <Reveal className="mt-14 flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#0B0E14]/60 p-5 sm:flex-row sm:items-center">
+        <Reveal className="relative mt-14 flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#0B0E14]/60 p-5 sm:flex-row sm:items-center">
+          <SnowCap side="right" />
           <div className="flex items-center gap-2 text-stone-300">
             <CreditCard className="size-5 text-amber-400" />
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-400/90">{t.services.payLabel}</span>

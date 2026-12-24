@@ -7,7 +7,7 @@ import { CalendarDays, CheckCircle2, Clock, Users } from "lucide-react";
 import { toast } from "sonner";
 import { createBooking, errorCode, fetchPublicSchedule } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
-import { slotMinutes, slotsFor, useHours, weekdayOf } from "@/lib/hours";
+import { slotMinutes, slotsForDate, useHours } from "@/lib/hours";
 import { formatDate } from "@/lib/site";
 import type { Booking, BookingCreate } from "@/lib/types";
 import { Calendar } from "@/components/ui/calendar";
@@ -17,6 +17,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { HoursList, Reveal, SectionLabel } from "./common";
+import { SnowCap } from "./Christmas";
 
 const EMPTY = { name: "", phone: "", email: "", date: "", time: "", party_size: "2", note: "" };
 const PARTY = Array.from({ length: 20 }, (_, i) => String(i + 1));
@@ -41,7 +42,7 @@ export default function BookingSection() {
 
   const slots = useMemo(() => {
     if (!form.date) return [];
-    const all = slotsFor(weekdayOf(form.date), reservationHours);
+    const all = slotsForDate(form.date, reservationHours);
     if (form.date !== today) return all;
     const [h, m] = now_time.split(":").map(Number);
     const nowMin = h * 60 + m;
@@ -85,7 +86,8 @@ export default function BookingSection() {
             </h2>
             <p className="mt-6 max-w-md text-stone-300">{t.booking.subtitle}</p>
           </Reveal>
-          <Reveal delay={0.1} className="mt-10 rounded-2xl border border-white/[0.07] bg-[#0B0E14]/60 p-6">
+          <Reveal delay={0.1} className="relative mt-10 rounded-2xl border border-white/[0.07] bg-[#0B0E14]/60 p-6">
+            <SnowCap />
             <p className="mb-2 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-400/90">
               <Clock className="size-4" /> {t.contact.hours}
             </p>
@@ -93,7 +95,8 @@ export default function BookingSection() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="lg:col-span-7">
+        <Reveal delay={0.1} className="relative lg:col-span-7">
+          <SnowCap side="right" />
           <div className="rounded-[1.75rem] border border-white/10 bg-[#1C2331]/80 p-5 shadow-2xl backdrop-blur-xl sm:p-8">
             <AnimatePresence mode="wait">
               {done ? (
@@ -178,7 +181,7 @@ export default function BookingSection() {
                           }}
                           disabled={(d) => {
                             const iso = format(d, "yyyy-MM-dd");
-                            return iso < today || iso > maxIso || slotsFor(weekdayOf(iso), reservationHours).length === 0;
+                            return iso < today || iso > maxIso || slotsForDate(iso, reservationHours).length === 0;
                           }}
                         />
                         <p className="px-2 pb-1 text-xs text-stone-500">{t.booking.closedDays}</p>

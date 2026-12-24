@@ -1,6 +1,7 @@
 import { Bean, Carrot, Egg, Fish, Flower, Milk, Nut, Shell, Shrimp, Sprout, Wheat, Wine, CircleDot, Leaf } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { SnowCap } from "./Christmas";
 
 // Index 0 = allergen #1. Numbering follows the restaurant's own list.
 const ICONS: LucideIcon[] = [Wheat, Shrimp, Egg, Fish, Nut, Bean, Milk, Nut, Carrot, CircleDot, Sprout, Wine, Flower, Shell];
@@ -61,7 +62,8 @@ export function AllergenChips({ raw }: { raw: string }) {
 export function AllergenLegend() {
   const { t } = useI18n();
   return (
-    <div data-testid="allergen-legend" className="mt-10 rounded-2xl border border-white/[0.07] bg-[#141923] p-5 sm:p-6">
+    <div data-testid="allergen-legend" className="relative mt-10 rounded-2xl border border-white/[0.07] bg-[#141923] p-5 sm:p-6">
+      <SnowCap />
       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-amber-400/90">{t.menu.allergenLegend}</p>
         <p className="text-xs text-stone-500">{t.menu.allergenHint}</p>

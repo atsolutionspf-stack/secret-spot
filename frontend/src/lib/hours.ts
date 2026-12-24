@@ -9,6 +9,26 @@ const OPEN_FROM = 19 * 60;
 // weekday Mon=0 → service length in minutes from 19:00
 const CLOSE_LEN: Record<number, number> = { 3: 300, 4: 360, 5: 360, 6: 360 };
 
+// Christmas 2026/27 closures on days that would normally open. The weekly schedule in
+// Supabase cannot express single dates, so the site applies them on top of it.
+const CLOSED_DATES = new Set(["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
+
+export function isClosedDate(iso: string): boolean {
+  return CLOSED_DATES.has(iso);
+}
+
+/** Day whose evening service is running: before noon it is still the previous day's. */
+export function serviceDate({ today, now_time }: HoursStatus): string {
+  if (now_time >= "12:00") return today;
+  const [y, m, d] = today.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+}
+
+/** Bookable times for a date, empty when closed. */
+export function slotsForDate(iso: string, schedule?: WeeklyHours): string[] {
+  return isClosedDate(iso) ? [] : slotsFor(weekdayOf(iso), schedule);
+}
+
 export function slotsFor(weekdayMon0: number, schedule?: WeeklyHours): string[] {
   const configured = schedule?.[String(weekdayMon0)];
   if (schedule && !configured) return [];
@@ -38,7 +58,7 @@ export function weekdayOf(iso: string): number {
   return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
 }
 
-function madridNowParts(hours?: WeeklyHours): HoursStatus {
+export function madridNow(hours?: WeeklyHours): HoursStatus {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Madrid",
     year: "numeric",
@@ -81,5 +101,6 @@ export function useHours(): HoursStatus {
     return () => clearInterval(id);
   }, []);
   void tick;
-  return madridNowParts(schedule.data?.business_hours);
+  const status = madridNow(schedule.data?.business_hours);
+  return { ...status, is_open: status.is_open && !isClosedDate(serviceDate(status)) };
 }
